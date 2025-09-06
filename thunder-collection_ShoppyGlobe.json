@@ -1,0 +1,119 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "ShoppyGlobe API",
+  "dateExported": "2025-09-06",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "name": "Register",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/register",
+      "body": {
+        "type": "json",
+        "raw": "{\"name\": \"Test User\", \"email\": \"test@example.com\", \"password\": \"Test@123\"}"
+      }
+    },
+    {
+      "name": "Login",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/login",
+      "body": {
+        "type": "json",
+        "raw": "{\"email\": \"admin@shoppyglobe.com\", \"password\": \"Admin@123\"}"
+      }
+    },
+    {
+      "name": "Get Products",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products"
+    },
+    {
+      "name": "Create Product (Admin)",
+      "method": "POST",
+      "url": "http://localhost:5000/api/products",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"name\": \"Backpack\", \"price\": 1999, \"description\": \"Travel backpack\", \"stock\": 20}"
+      }
+    },
+    {
+      "name": "Get Product by ID",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products/{{productId}}"
+    },
+    {
+      "name": "Add to Cart",
+      "method": "POST",
+      "url": "http://localhost:5000/api/cart",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"productId\": \"{{productId}}\", \"quantity\": 2}"
+      }
+    },
+    {
+      "name": "Update Cart Item",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/cart/{{productId}}",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"quantity\": 3}"
+      }
+    },
+    {
+      "name": "Delete Cart Item",
+      "method": "DELETE",
+      "url": "http://localhost:5000/api/cart/{{productId}}",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ]
+    },
+    {
+      "name": "Get My Cart",
+      "method": "GET",
+      "url": "http://localhost:5000/api/cart",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ]
+    }
+  ],
+  "env": [
+    {
+      "name": "local",
+      "variables": [
+        {
+          "name": "token",
+          "value": ""
+        },
+        {
+          "name": "productId",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

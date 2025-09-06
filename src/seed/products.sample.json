@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Classic T-Shirt",
+    "price": 499,
+    "description": "100% cotton tee",
+    "stock": 50
+  },
+  {
+    "name": "Wireless Mouse",
+    "price": 1299,
+    "description": "Ergonomic and smooth",
+    "stock": 30
+  },
+  {
+    "name": "Notebook",
+    "price": 199,
+    "description": "A5 dotted journal",
+    "stock": 100
+  }
+]
